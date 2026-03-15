@@ -10,37 +10,9 @@ FROM runpod/worker-comfyui:${WORKER_VERSION}-base
 # Fix missing dependency from your pod log (Bjornulf_custom_nodes)
 RUN pip install --no-cache-dir soundfile
 
-# ---- LTX-2.3 models (from model_config_ltx2_3.json - poomshift/comfyui-docker-new) ----
-RUN comfy model download \
-  --url https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-dev-fp8.safetensors \
-  --relative-path models/checkpoints \
-  --filename ltx-2.3-22b-dev-fp8.safetensors
-
-RUN comfy model download \
-  --url https://huggingface.co/Comfy-Org/lotus/resolve/main/lotus-depth-d-v1-1.safetensors \
-  --relative-path models/diffusion_models \
-  --filename lotus-depth-d-v1-1.safetensors
-
-RUN comfy model download \
-  --url https://huggingface.co/Kijai/MelBandRoFormer_comfy/resolve/main/MelBandRoformer_fp32.safetensors \
-  --relative-path models/diffusion_models \
-  --filename MelBandRoformer_fp32.safetensors
-
-RUN comfy model download \
-  --url https://huggingface.co/GitMylo/LTX-2-comfy_gemma_fp8_e4m3fn/resolve/main/gemma_3_12B_it_fp8_e4m3fn.safetensors \
-  --relative-path models/text_encoders \
-  --filename gemma_3_12B_it_fp8_e4m3fn.safetensors
-
-RUN comfy model download \
-  --url https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-22b-distilled-lora-384.safetensors \
-  --relative-path models/loras \
-  --filename ltx-2.3-22b-distilled-lora-384.safetensors
-
-# LTX spatial upscaler (pod used latent_upscale_models; worker base may use upscale_models)
-RUN comfy model download \
-  --url https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-spatial-upscaler-x2-1.0.safetensors \
-  --relative-path models/upscale_models \
-  --filename ltx-2.3-spatial-upscaler-x2-1.0.safetensors
+# ---- Model weights are intentionally NOT baked into image ----
+# GitHub-hosted runners run out of disk space when downloading 50GB+ during build.
+# Download models at runtime (first startup), or mount a RunPod network volume with models.
 
 # ---- Custom nodes from your pod log (Comfy Registry names) ----
 # Add more with: comfy-node-install <name> (see https://registry.comfy.org)
