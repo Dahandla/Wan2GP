@@ -1,0 +1,61 @@
+# ComfyUI Serverless worker matching your Pod setup (from Log Viewer)
+# Build: docker build -f Dockerfile.runpod.comfyui -t YOUR_REGISTRY/wan2gp-comfyui-runpod:latest .
+# Deploy as RunPod Serverless; same stack as pod n0hm8mt4363694 (LTX-2.3, ComfyUI 0.17, custom nodes).
+# See DEPLOY_RUNPOD_COMFYUI.md for deployment steps.
+
+# Use latest worker-comfyui base (check https://github.com/runpod-workers/worker-comfyui/releases)
+ARG WORKER_VERSION=5.7.1
+FROM runpod/worker-comfyui:${WORKER_VERSION}-base
+
+# Fix missing dependency from your pod log (Bjornulf_custom_nodes)
+RUN pip install --no-cache-dir soundfile
+
+# ---- LTX-2.3 models (from model_config_ltx2_3.json - poomshift/comfyui-docker-new) ----
+RUN comfy model download \
+  --url https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-dev-fp8.safetensors \
+  --relative-path models/checkpoints \
+  --filename ltx-2.3-22b-dev-fp8.safetensors
+
+RUN comfy model download \
+  --url https://huggingface.co/Comfy-Org/lotus/resolve/main/lotus-depth-d-v1-1.safetensors \
+  --relative-path models/diffusion_models \
+  --filename lotus-depth-d-v1-1.safetensors
+
+RUN comfy model download \
+  --url https://huggingface.co/Kijai/MelBandRoFormer_comfy/resolve/main/MelBandRoformer_fp32.safetensors \
+  --relative-path models/diffusion_models \
+  --filename MelBandRoformer_fp32.safetensors
+
+RUN comfy model download \
+  --url https://huggingface.co/GitMylo/LTX-2-comfy_gemma_fp8_e4m3fn/resolve/main/gemma_3_12B_it_fp8_e4m3fn.safetensors \
+  --relative-path models/text_encoders \
+  --filename gemma_3_12B_it_fp8_e4m3fn.safetensors
+
+RUN comfy model download \
+  --url https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-22b-distilled-lora-384.safetensors \
+  --relative-path models/loras \
+  --filename ltx-2.3-22b-distilled-lora-384.safetensors
+
+# LTX spatial upscaler (pod used latent_upscale_models; worker base may use upscale_models)
+RUN comfy model download \
+  --url https://huggingface.co/Lightricks/LTX-2.3/resolve/main/ltx-2.3-spatial-upscaler-x2-1.0.safetensors \
+  --relative-path models/upscale_models \
+  --filename ltx-2.3-spatial-upscaler-x2-1.0.safetensors
+
+# ---- Custom nodes from your pod log (Comfy Registry names) ----
+# Add more with: comfy-node-install <name> (see https://registry.comfy.org)
+RUN comfy-node-install \
+  ComfyUI-MelBandRoFormer \
+  ComfyUI-LTXVideo \
+  ComfyUI-WanVideoWrapper \
+  rgthree-comfy \
+  ComfyUI-Manager \
+  ComfyUI-RunpodDirect \
+  ComfyUI-VideoHelperSuite \
+  comfyui_controlnet_aux \
+  ComfyUI_essentials \
+  ComfyUI-KJNodes \
+  was-node-suite-comfyui
+
+# Optional: copy static input files (create ./input/ next to Dockerfile if needed)
+# COPY input/ /comfyui/input/

@@ -1,0 +1,138 @@
+VisionForge v1.1 - Quick Help Guide
+=====================================
+
+[SCREENSHOT: VisionForgeScreenShotMain.png]
+
+Created by: Andre' L. Dickinson
+Copyright (C) C:\code>_Studio
+September 20, 2025, Version 1.1
+
+GETTING STARTED
+===============
+
+1. First Launch:
+   • Start the application by running VisionForge.py
+   • Complete the initial setup when prompted
+   • Enter your API key in the Generation tab
+   • Click "Test Connection" to verify your setup
+
+2. Generate Your First Image:
+   • Switch to the "Image Generate" tab
+   • Enter a descriptive prompt
+   • Adjust parameters if desired
+   • Click "Generate Image"
+
+3. Edit an Image:
+   • Switch to the "Image Edit" tab
+   • Drag and drop an image or click to select
+   • Enter an edit prompt
+   • Click "Edit Image"
+
+CONFIGURATION
+=============
+
+API Setup:
+• Get your VisionForge API key from the service provider
+• Enter credentials in Generation tab → VisionForge Configuration
+• Set endpoint (default provided)
+• Test connection and save configuration
+
+Connection Modes:
+• Gateway Mode: Uses local gateway server (default)
+• Direct API: Direct connection to API endpoints
+• VisionForge Server: Custom server configuration
+
+Google Drive Integration:
+• Go to Settings → Google Drive Setup
+• Follow OAuth2 authentication
+• Select preferred folder for storage
+
+FEATURES
+========
+
+Image Generation:
+• Text-to-image creation from descriptions
+• Advanced parameters (CFG scale, steps, seed)
+• Multiple size options
+• Safety checker for content moderation
+
+Image Editing:
+• Prompt-based editing
+• Drag & drop interface
+• Real-time preview
+• High-quality output
+
+Credit System:
+• Pay-per-use model
+• Multiple payment methods
+• Usage tracking
+• Real-time balance display
+
+TROUBLESHOOTING
+===============
+
+Common Issues:
+• Connection problems: Check internet and API key
+• Credit issues: Purchase more credits
+• Image loading: Use supported formats (PNG, JPG)
+• Performance: Check internet speed
+
+Error Codes:
+• E001: Invalid API key
+• E002: Insufficient credits
+• E003: Connection timeout
+• E004: Invalid image format
+• E005: Server error
+
+SUPPORT
+=======
+
+Contact Information:
+• Email: saraintelai@gmail.com
+• GitHub: https://github.com/Dahandla/VisionForge
+• Built-in help system
+
+Donation:
+• PayPal: https://paypal.me/AndreDickinson
+• Cash App: $anykeyad
+
+TIPS & TRICKS
+=============
+
+• Use descriptive prompts for better results
+• Experiment with different CFG scales (4.0-7.0)
+• Try different seeds for variety
+• Use negative prompts to avoid unwanted elements
+• Save your favorite settings for reuse
+
+KEYBOARD SHORTCUTS
+==================
+
+• Ctrl+N: New generation
+• Ctrl+O: Open image
+• Ctrl+S: Save image
+• Ctrl+T: Toggle theme
+• F1: Show help
+
+SYSTEM REQUIREMENTS
+===================
+
+• OS: Windows 10/11, macOS 10.14+, or Linux
+• Python: 3.8 or higher
+• RAM: 4GB minimum, 8GB recommended
+• Storage: 2GB free space
+• Internet: Stable connection required
+
+LICENSE
+=======
+
+Copyright (C) C:\code>_Studio
+All Rights Reserved
+
+Proprietary and Confidential
+Written by Andre' L. Dickinson
+
+Thank you for using VisionForge!
+
+For the latest updates and support, visit:
+https://github.com/Dahandla/VisionForge

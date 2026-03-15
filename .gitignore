@@ -1,0 +1,69 @@
+# Bytecode / Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Virtual envs / editor temp
+.venv/
+venv/
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.backup
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Generated outputs
+outputs/
+outputs2/
+gradio_outputs/
+storage/
+samples/
+cache/
+build/
+logs/
+
+# Heavy model/data folders
+ckpts/
+loras/
+loras_i2v/
+models/
+ACE-Step-1.5/
+acestep.cpp/
+Qwen3-TTS-main/
+LTX-2.3-22b-IC-LoRA-Union-Control/
+
+# Runtime/config local state
+settings/
+wgp_config.json
+plugins_local.json
+loras_url_cache.json
+
+# Large/binary artifacts
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.zip
+*.rar
+*.whl
+*.exe
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+*.wav
+*.npy
+*.pkl
+*.pdf
+
+# Keep key project files
+!.gitignore
+!requirements.txt
