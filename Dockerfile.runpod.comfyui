@@ -1,0 +1,40 @@
+# ComfyUI Serverless worker matching your Pod setup (from Log Viewer)
+# Build: docker build -f Dockerfile.runpod.comfyui -t YOUR_REGISTRY/wan2gp-comfyui-runpod:latest .
+# Deploy as RunPod Serverless; same stack as pod n0hm8mt4363694 (LTX-2.3, ComfyUI 0.17, custom nodes).
+# See DEPLOY_RUNPOD_COMFYUI.md for deployment steps.
+#
+# Models are NOT baked into the image; they are downloaded at container startup by
+# docker/entrypoint-comfyui-runpod.sh. This keeps image small and CI builds fast (~10–30 min).
+
+# Use latest worker-comfyui base (check https://github.com/runpod-workers/worker-comfyui/releases)
+ARG WORKER_VERSION=5.7.1
+FROM runpod/worker-comfyui:${WORKER_VERSION}-base
+
+# Fix missing dependency from your pod log (Bjornulf_custom_nodes)
+RUN pip install --no-cache-dir soundfile
+
+# ---- Custom nodes from your pod log (Comfy Registry names) ----
+# Add more with: comfy-node-install <name> (see https://registry.comfy.org)
+RUN comfy-node-install \
+  ComfyUI-MelBandRoFormer \
+  ComfyUI-LTXVideo \
+  ComfyUI-WanVideoWrapper \
+  rgthree-comfy \
+  ComfyUI-Manager \
+  ComfyUI-RunpodDirect \
+  ComfyUI-VideoHelperSuite \
+  comfyui_controlnet_aux \
+  ComfyUI_essentials \
+  ComfyUI-KJNodes \
+  was-node-suite-comfyui
+
+# Startup script: downloads LTX-2.3 models on first run if missing (then starts worker)
+COPY docker/entrypoint-comfyui-runpod.sh /entrypoint-comfyui-runpod.sh
+RUN chmod +x /entrypoint-comfyui-runpod.sh
+ENTRYPOINT ["/entrypoint-comfyui-runpod.sh"]
+
+# Preserve base image CMD (RunPod worker) so entrypoint receives it as "$@"
+# Base image CMD is inherited; do not override unless you know the exact command.
+
+# Optional: copy static input files (create ./input/ next to Dockerfile if needed)
+# COPY input/ /comfyui/input/
